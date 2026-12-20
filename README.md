@@ -21,21 +21,18 @@ Create a **public** repository named `postloop` and upload these files to it. (P
 Repository → **Settings → Pages** → Source: *Deploy from a branch* → `main`, folder `/ (root)` → Save.
 The site will be at `https://<github-user>.github.io/postloop/`.
 
-### 3. Get the Meta key (Instagram and Facebook)
-1. Instagram must be a **Business** account linked to the Facebook Page.
-2. developers.facebook.com → **Create app** (type *Business*). Add the **Instagram Graph API** and **Facebook Login for Business** products.
-3. **Graph API Explorer** → choose your app → *Get User Access Token* with these permissions:
-   `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management`.
-4. Make it long-lived: **Access Token Debugger** → *Extend access token*. Then in the Explorer call `GET /me/accounts` with that token. The `access_token` shown next to the salon's Page is the **Page token** (it doesn't expire). Also note the Page `id`.
-5. In the Explorer call `GET /<page-id>?fields=instagram_business_account`. The id it returns is the **Instagram user id**.
+### 3. Get the Facebook key (Instagram and Facebook, about 10 minutes)
+1. Instagram must be a **Business** or **Creator** account linked to the Facebook Page.
+2. [developers.facebook.com/apps](https://developers.facebook.com/apps) → **Create app** → name "Postloop" → use case **Other** → type **Business**. Then **App settings → Basic**: note the **App ID** and **App secret**.
+3. [Graph API Explorer](https://developers.facebook.com/tools/explorer/) → choose the Postloop app → add these permissions:
+   `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management` → **Generate Access Token** → tick the salon Page and Instagram → allow. Copy the token.
+4. On the Postloop website open **Get my Facebook key**, paste App ID, App secret and the token, press **Make my Page key**, then **Copy key**.
 
 Your app can stay in *Development* mode, because only your own Page and Instagram are used.
 
-### 4. Save the keys as secrets
+### 4. Save the key as a secret
 Repository → **Settings → Secrets and variables → Actions → New repository secret**:
-- `META_PAGE_TOKEN`: the Page token
-- `FB_PAGE_ID`: the Page id
-- `IG_USER_ID`: the Instagram user id
+- `META_PAGE_TOKEN`: the Page key. That is all Instagram and Facebook need; the Page and Instagram ids are found automatically.
 - Optional, for YouTube: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (Google Cloud OAuth client with YouTube Data API v3. Get the refresh token once from the OAuth 2.0 Playground with the scope `https://www.googleapis.com/auth/youtube.upload`, using your own client.)
 
 ### 5. Turn on the engine

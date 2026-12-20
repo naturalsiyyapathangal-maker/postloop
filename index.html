@@ -95,6 +95,20 @@ a{color:light-dark(#8a2a74,#f3a6d6)}
       <button type="button" id="save" style="margin-top:10px">Save</button>
       <button type="button" id="forget" style="margin-top:10px">Forget key</button>
     </details>
+    <details id="fbkey">
+      <summary>Get my Facebook key (one time)</summary>
+      <p class="hint">Turns the short token from Graph API Explorer into a Page key that never expires. This runs only in your browser and talks only to Facebook.</p>
+      <label for="fApp">App ID</label><input id="fApp" autocomplete="off">
+      <label for="fSec">App secret</label><input id="fSec" type="password" autocomplete="off">
+      <label for="fTok">Token from Graph API Explorer</label><input id="fTok" type="password" autocomplete="off">
+      <button type="button" id="fGo" style="margin-top:10px">Make my Page key</button>
+      <div class="msg" id="fMsg" role="status"></div>
+      <div id="fOut" hidden>
+        <label for="fKey">Your Page key</label><textarea id="fKey" readonly rows="3"></textarea>
+        <button type="button" id="fCopy" style="margin-top:10px">Copy key</button>
+        <p class="hint">Now open <a id="fSecretLink" target="_blank" rel="noopener">GitHub → New secret</a>. Name: <b>META_PAGE_TOKEN</b>. Paste the key as the Secret and press <b>Add secret</b>.</p>
+      </div>
+    </details>
   </section>
 
   <section class="card" aria-labelledby="q-h">
@@ -125,6 +139,23 @@ let posts = [], results = {}, filter = 'upcoming', busy = false;
 $('tok').value = token ? '••••••••' : ''; $('repo').value = repo;
 const setConn = () => { $('conn').textContent = token && repo ? 'Signed in: can schedule' : 'Read-only: add GitHub key in Settings'; };
 setConn();
+
+// One-time helper: short-lived user token → long-lived user token → never-expiring Page token
+$('fGo').addEventListener('click', async () => {
+  const m = $('fMsg'); m.className = 'msg'; m.textContent = 'Asking Facebook…'; $('fOut').hidden = true;
+  const G = 'https://graph.facebook.com/v26.0/';
+  const call = async (u) => { const j = await (await fetch(u)).json(); if (j.error) throw new Error(j.error.message); return j; };
+  try {
+    const ex = await call(G + 'oauth/access_token?' + new URLSearchParams({ grant_type: 'fb_exchange_token', client_id: $('fApp').value.trim(), client_secret: $('fSec').value.trim(), fb_exchange_token: $('fTok').value.trim() }));
+    const pages = await call(G + 'me/accounts?' + new URLSearchParams({ fields: 'id,name,access_token,instagram_business_account{username}', access_token: ex.access_token }));
+    const p = (pages.data || []).find((x) => /natural/i.test(x.name)) || (pages.data || [])[0];
+    if (!p) throw new Error('No Facebook Page found. In Graph API Explorer, tick your salon Page when you allow access.');
+    $('fKey').value = p.access_token; $('fOut').hidden = false; $('fSec').value = $('fTok').value = '';
+    $('fSecretLink').href = `https://github.com/${repo}/settings/secrets/actions/new`;
+    m.className = 'msg ok'; m.textContent = `Key made for "${p.name}"` + (p.instagram_business_account ? ` and Instagram @${p.instagram_business_account.username}.` : '. Warning: no Instagram account is linked to this Page yet.');
+  } catch (e) { m.className = 'msg err'; m.textContent = e.message; }
+});
+$('fCopy').addEventListener('click', async () => { $('fKey').select(); try { await navigator.clipboard.writeText($('fKey').value); } catch { document.execCommand('copy'); } $('fMsg').textContent = 'Copied. Now paste it in GitHub as META_PAGE_TOKEN.'; });
 
 const API = (p) => `https://api.github.com/repos/${repo}/contents/${p}`;
 const hdr = (raw) => Object.assign({ Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' }, token ? { Authorization: `Bearer ${token}` } : {});
