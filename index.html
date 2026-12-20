@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postloop · Naturals Oil Mill Road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f1,#1c1019);--panel:light-dark(#fff,#2a1826);--ink:light-dark(#2a1024,#f6e7ef);
+  --muted:light-dark(#76606f,#c3a9b9);--line:light-dark(#ecdbe0,#43293c);--plum:#5b1f4f;--blush:light-dark(#f6d9df,#4a2440);
+  --coral:#e2553b;--ok:light-dark(#1f7a4d,#6fd3a0);--bad:light-dark(#b8321c,#ff8f78)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{background:var(--plum);color:#fbeef3;padding:22px max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;margin:0}
+h2{font:700 22px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+main{padding:24px max(4vw,16px) 48px}
+.cols{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.checks input{width:auto}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--coral);border-color:var(--coral);color:#fff;width:100%;margin-top:16px}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.msg{font-size:14px;margin-top:10px;min-height:20px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.thumb{width:88px;height:120px;border-radius:10px;background:var(--blush);object-fit:cover}
+.when{font-weight:600}.meta{font-size:13px;color:var(--muted)}
+.cap{font-size:14px;color:var(--muted);white-space:pre-line;max-height:4.6em;overflow:hidden;margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.err{color:var(--bad);border-color:var(--bad)}
+.why{font-size:13px;color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.acts button{min-height:36px;font-size:14px}
+.empty{color:var(--muted);font-style:italic;padding:12px 0}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+a{color:light-dark(#8a2a74,#f3a6d6)}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1>Postloop</h1><div style="opacity:.85">Naturals Oil Mill Road, Iyyappanthangal · our own posting system</div></div>
+  <div class="top"><span class="chip" id="conn">Read-only</span><span class="chip">Runs online every 10 min</span></div>
+</div></header>
+
+<main><div class="wrap cols">
+  <section class="card" aria-labelledby="c-h">
+    <h2 id="c-h">New post</h2>
+    <form id="form">
+      <label for="file">Video or image</label>
+      <input id="file" type="file" accept="video/mp4,video/quicktime,image/jpeg,image/png,image/webp" required>
+      <div class="row">
+        <div><label for="type">Type</label>
+          <select id="type"><option value="reel">Reel / Short</option><option value="post">Feed post</option><option value="story">Story</option></select></div>
+        <div><label for="privacy">YouTube privacy</label>
+          <select id="privacy"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></div>
+      </div>
+      <label>Post to</label>
+      <div class="checks">
+        <label><input type="checkbox" name="net" value="instagram" checked> Instagram</label>
+        <label><input type="checkbox" name="net" value="facebook" checked> Facebook</label>
+        <label><input type="checkbox" name="net" value="youtube"> YouTube Shorts</label>
+      </div>
+      <label for="title">Title (YouTube)</label>
+      <input id="title" maxlength="90" placeholder="Fade or beard? New salon on Oil Mill Road">
+      <label for="caption">Caption</label>
+      <textarea id="caption" maxlength="2200" placeholder="Caption in English and Tamil, with hashtags"></textarea>
+      <div class="row">
+        <div><label for="date">Date</label><input id="date" type="date" required></div>
+        <div><label for="time">Time (India)</label><input id="time" type="time" required></div>
+      </div>
+      <button class="main" id="go" type="submit">Schedule post</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <details id="settings">
+      <summary>Settings: GitHub key</summary>
+      <p class="hint">To add or change posts, this browser needs a GitHub key (a fine-grained token with Contents: read and write on this repository only). It stays in this browser and is sent only to GitHub.</p>
+      <label for="tok">GitHub key</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+      <label for="repo">Repository</label><input id="repo" placeholder="owner/postloop">
+      <button type="button" id="save" style="margin-top:10px">Save</button>
+      <button type="button" id="forget" style="margin-top:10px">Forget key</button>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="q-h">
+    <h2 id="q-h">Posts</h2>
+    <div class="tabs" role="group" aria-label="Filter">
+      <button type="button" data-f="upcoming" aria-pressed="true">Upcoming</button>
+      <button type="button" data-f="done" aria-pressed="false">Posted</button>
+      <button type="button" data-f="problem" aria-pressed="false">Problems</button>
+      <button type="button" id="reload">Refresh</button>
+    </div>
+    <div id="list"><p class="empty">Loading…</p></div>
+  </section>
+</div></main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get: (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
+  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
+function guessRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return m && seg ? `${m[1]}/${seg}` : '';
+}
+let token = store.get('pl_token'), repo = store.get('pl_repo') || guessRepo();
+let posts = [], results = {}, filter = 'upcoming', busy = false;
+$('tok').value = token ? '••••••••' : ''; $('repo').value = repo;
+const setConn = () => { $('conn').textContent = token && repo ? 'Signed in: can schedule' : 'Read-only: add GitHub key in Settings'; };
+setConn();
+
+const API = (p) => `https://api.github.com/repos/${repo}/contents/${p}`;
+const hdr = (raw) => Object.assign({ Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' }, token ? { Authorization: `Bearer ${token}` } : {});
+const b64 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const fileB64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(new Error('Could not read the file')); r.readAsDataURL(f); });
+
+async function getJson(path, dflt) {
+  if (repo) {
+    const r = await fetch(API(path) + `?t=${Date.now()}`, { headers: hdr(true), cache: 'no-store' });
+    if (r.ok) return r.json();
+  }
+  const r = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+  return r && r.ok ? r.json() : dflt;
+}
+async function putFile(path, content64, message, sha) {
+  const r = await fetch(API(path), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr()),
+    body: JSON.stringify(Object.assign({ message, content: content64 }, sha ? { sha } : {})) });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || `GitHub said ${r.status}`); e.status = r.status; throw e; }
+  return r.json();
+}
+// Read-modify-write posts.json with the current sha, retrying if someone else saved in between.
+async function editPosts(change, message) {
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(API('queue/posts.json') + `?t=${Date.now()}`, { headers: hdr(), cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'GitHub key is missing or not allowed to write' : `GitHub said ${r.status}`);
+    const meta = await r.json();
+    const text = new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+    const data = JSON.parse(text); data.posts ||= [];
+    change(data);
+    try { await putFile('queue/posts.json', b64(JSON.stringify(data, null, 2) + '\n'), message, meta.sha); return data; }
+    catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw new Error('Someone else was saving at the same time. Please try again.');
+}
+
+const IST = (iso) => { const d = new Date(Date.parse(iso) + 330 * 60000);
+  const day = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const t = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+  return { day, t }; };
+const stateOf = (p) => { const r = results[p.id];
+  if (!r) return Date.parse(p.when) <= Date.now() ? 'due' : 'scheduled';
+  if ((r.status === 'failed' || r.status === 'partial') && (p.retry || 0) > (r.retry || 0)) return 'due';
+  return r.status; };
+
+function render() {
+  const now = Date.now();
+  const pick = posts.filter((p) => { const s = stateOf(p);
+    if (filter === 'upcoming') return s === 'scheduled' || s === 'due' || s === 'waiting';
+    if (filter === 'done') return s === 'published' || s === 'dry-run';
+    return s === 'failed' || s === 'partial'; });
+  pick.sort((a, b) => filter === 'upcoming' ? Date.parse(a.when) - Date.parse(b.when) : Date.parse(b.when) - Date.parse(a.when));
+  const label = { scheduled: 'Scheduled', due: 'Posting in the next run', waiting: 'Waiting for file to go online', published: 'Posted', partial: 'Partly posted', failed: 'Failed', 'dry-run': 'Test run' };
+  $('list').innerHTML = pick.map((p) => {
+    const s = stateOf(p), r = results[p.id] || {}, w = IST(p.when), vid = /\.(mp4|mov|m4v|webm)$/i.test(p.media);
+    const media = r.mediaRemoved ? '<div class="thumb"></div>' : vid ? `<video class="thumb" src="${esc(p.media)}" muted preload="metadata"></video>` : `<img class="thumb" src="${esc(p.media)}" alt="">`;
+    const nets = (p.networks || []).map((n) => { const x = (r.networks || {})[n];
+      const cls = x ? (x.error ? 'err' : 'ok') : '';
+      const inner = x && x.link && /^https:\/\//.test(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(n)} ✓</a>` : esc(n) + (x ? (x.error ? ' ✗' : ' ✓') : '');
+      return `<span class="tag ${cls}">${inner}</span>`; }).join('');
+    const errs = Object.entries(r.networks || {}).filter(([, x]) => x.error).map(([n, x]) => `<div class="why">${esc(n)}: ${esc(x.error)}</div>`).join('') + (r.note ? `<div class="why">${esc(r.note)}</div>` : '');
+    const acts = [(s === 'failed' || s === 'partial') ? `<button type="button" data-a="retry" data-id="${esc(p.id)}">Retry failed</button>` : '',
+      s === 'scheduled' || s === 'failed' || s === 'partial' || s === 'published' ? `<button type="button" data-a="del" data-id="${esc(p.id)}">${s === 'scheduled' ? 'Cancel' : 'Remove from list'}</button>` : ''].join('');
+    return `<div class="item">${media}<div><div class="when">${esc(w.day)} · ${esc(w.t)}</div>
+      <div class="meta">${esc(p.type)} · ${esc(label[s] || s)}${p.by ? ' · by ' + esc(p.by) : ''}</div>
+      <div class="cap">${esc(p.caption || p.title || '')}</div><div class="tags">${nets}</div>${errs}<div class="acts">${token ? acts : ''}</div></div></div>`;
+  }).join('') || `<p class="empty">${filter === 'upcoming' ? 'Nothing scheduled. Add a post on the left.' : 'Nothing here yet.'}</p>`;
+}
+
+async function load() {
+  try {
+    const [p, r] = await Promise.all([getJson('queue/posts.json', { posts: [] }), getJson('queue/results.json', {})]);
+    posts = p.posts || []; results = r || {}; render();
+  } catch (e) { $('list').innerHTML = `<p class="empty">Could not load posts: ${esc(e.message)}</p>`; }
+}
+
+document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+  filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
+$('reload').addEventListener('click', load);
+$('list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b || busy) return;
+  const id = b.dataset.id; busy = true; b.disabled = true;
+  try {
+    if (b.dataset.a === 'retry') await editPosts((d) => { const p = d.posts.find((x) => x.id === id); if (p) p.retry = (p.retry || 0) + 1; }, 'Retry post');
+    else await editPosts((d) => { d.posts = d.posts.filter((x) => x.id !== id); }, 'Remove post');
+    await load();
+  } catch (err) { b.textContent = err.message; }
+  busy = false;
+});
+
+const pad = (n) => String(n).padStart(2, '0');
+{ const d = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000 + 30 * 60000);
+  $('date').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; $('time').value = `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault(); const msg = $('msg'); msg.className = 'msg';
+  if (!token || !repo) { msg.className = 'msg err'; msg.textContent = 'Add your GitHub key in Settings first.'; $('settings').open = true; return; }
+  const f = $('file').files[0], nets = [...document.querySelectorAll('input[name=net]:checked')].map((x) => x.value), type = $('type').value;
+  if (!f) return;
+  if (!nets.length) { msg.className = 'msg err'; msg.textContent = 'Pick at least one network.'; return; }
+  if (f.size > 95 * 1024 * 1024) { msg.className = 'msg err'; msg.textContent = 'File is over 95 MB. Please export a smaller version.'; return; }
+  const vid = f.type.startsWith('video/');
+  if (type === 'reel' && !vid) { msg.className = 'msg err'; msg.textContent = 'A reel needs a video.'; return; }
+  if (nets.includes('youtube') && (!vid || type === 'story')) { msg.className = 'msg err'; msg.textContent = 'YouTube takes videos as Reel / Short only.'; return; }
+  const when = new Date(`${$('date').value}T${$('time').value}:00+05:30`).toISOString();
+  // Instagram only accepts JPEG photos, so every photo is turned into a JPEG here.
+  const toJpeg = async (file) => {
+    const bmp = await createImageBitmap(file); const k = Math.min(1, 1440 / bmp.width);
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.9));
+  };
+  const file = vid ? f : await toJpeg(f);
+  const ext = vid ? (f.name.match(/\.[a-z0-9]+$/i) || ['.mp4'])[0].toLowerCase() : '.jpg';
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())).slice(0, 13);
+  const media = `media/${$('date').value}-${id}${ext}`;
+  $('go').disabled = true;
+  try {
+    msg.textContent = `Uploading ${(file.size / 1048576).toFixed(1)} MB…`;
+    await putFile(media, await fileB64(file), `Add media for post ${id}`);
+    msg.textContent = 'Saving to the schedule…';
+    await editPosts((d) => d.posts.push({ id, type, networks: nets, title: $('title').value.trim(), caption: $('caption').value,
+      privacy: $('privacy').value, media, when, by: 'website', created: new Date().toISOString() }), `Schedule ${type} ${id}`);
+    msg.className = 'msg ok'; msg.textContent = 'Scheduled. It goes out within about 10 minutes of the time you chose.';
+    $('form').reset(); await load();
+  } catch (err) { msg.className = 'msg err'; msg.textContent = err.message; }
+  $('go').disabled = false;
+});
+
+$('save').addEventListener('click', () => {
+  const t = $('tok').value.trim(); if (t && !t.startsWith('••')) { token = t; store.set('pl_token', t); }
+  repo = $('repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''); store.set('pl_repo', repo);
+  $('tok').value = token ? '••••••••' : ''; setConn(); load(); });
+$('forget').addEventListener('click', () => { token = ''; store.set('pl_token', ''); $('tok').value = ''; setConn(); render(); });
+load(); setInterval(load, 60000);
+}
+</script>
+</body>
+</html>
