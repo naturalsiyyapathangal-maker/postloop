@@ -205,9 +205,9 @@ function render() {
   const pick = posts.filter((p) => { const s = stateOf(p);
     if (filter === 'upcoming') return s === 'scheduled' || s === 'due' || s === 'waiting';
     if (filter === 'done') return s === 'published' || s === 'dry-run';
-    return s === 'failed' || s === 'partial'; });
+    return s === 'failed' || s === 'partial' || s === 'expired'; });
   pick.sort((a, b) => filter === 'upcoming' ? Date.parse(a.when) - Date.parse(b.when) : Date.parse(b.when) - Date.parse(a.when));
-  const label = { scheduled: 'Scheduled', due: 'Posting in the next run', waiting: 'Waiting for file to go online', published: 'Posted', partial: 'Partly posted', failed: 'Failed', 'dry-run': 'Test run' };
+  const label = { scheduled: 'Scheduled', due: 'Posting in the next run', waiting: 'Waiting', expired: 'Skipped: too late', published: 'Posted', partial: 'Partly posted', failed: 'Failed', 'dry-run': 'Test run' };
   $('list').innerHTML = pick.map((p) => {
     const s = stateOf(p), r = results[p.id] || {}, w = IST(p.when), vid = /\.(mp4|mov|m4v|webm)$/i.test(p.media);
     const media = r.mediaRemoved ? '<div class="thumb"></div>' : vid ? `<video class="thumb" src="${esc(p.media)}" muted preload="metadata"></video>` : `<img class="thumb" src="${esc(p.media)}" alt="">`;
@@ -217,7 +217,7 @@ function render() {
       return `<span class="tag ${cls}">${inner}</span>`; }).join('');
     const errs = Object.entries(r.networks || {}).filter(([, x]) => x.error).map(([n, x]) => `<div class="why">${esc(n)}: ${esc(x.error)}</div>`).join('') + (r.note ? `<div class="why">${esc(r.note)}</div>` : '');
     const acts = [(s === 'failed' || s === 'partial') ? `<button type="button" data-a="retry" data-id="${esc(p.id)}">Retry failed</button>` : '',
-      s === 'scheduled' || s === 'failed' || s === 'partial' || s === 'published' ? `<button type="button" data-a="del" data-id="${esc(p.id)}">${s === 'scheduled' ? 'Cancel' : 'Remove from list'}</button>` : ''].join('');
+      s === 'scheduled' || s === 'waiting' || s === 'failed' || s === 'partial' || s === 'published' || s === 'expired' ? `<button type="button" data-a="del" data-id="${esc(p.id)}">${s === 'scheduled' ? 'Cancel' : 'Remove from list'}</button>` : ''].join('');
     return `<div class="item">${media}<div><div class="when">${esc(w.day)} · ${esc(w.t)}</div>
       <div class="meta">${esc(p.type)} · ${esc(label[s] || s)}${p.by ? ' · by ' + esc(p.by) : ''}</div>
       <div class="cap">${esc(p.caption || p.title || '')}</div><div class="tags">${nets}</div>${errs}<div class="acts">${token ? acts : ''}</div></div></div>`;
