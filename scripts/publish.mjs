@@ -38,6 +38,16 @@ async function graph(p, params = {}, method = 'POST') {
   if (j.error) throw new Error(`${j.error.message} (code ${j.error.code}${j.error.error_subcode ? '/' + j.error.error_subcode : ''})`);
   return j;
 }
+// Page id and Instagram id are found from the Page key, so only META_PAGE_TOKEN is needed.
+let ids;
+async function metaIds() {
+  if (ids) return ids;
+  const token = meta();
+  let page = process.env.FB_PAGE_ID, ig = process.env.IG_USER_ID;
+  if (!page) page = (await graph('me', { fields: 'id', access_token: token }, 'GET')).id;
+  if (!ig) ig = (await graph(page, { fields: 'instagram_business_account', access_token: token }, 'GET')).instagram_business_account?.id;
+  return (ids = { page, ig });
+}
 const meta = () => {
   const token = process.env.META_PAGE_TOKEN;
   if (!token) throw new Error('META_PAGE_TOKEN secret is not set');
@@ -45,8 +55,8 @@ const meta = () => {
 };
 
 async function instagram(post, url) {
-  const token = meta(), ig = process.env.IG_USER_ID;
-  if (!ig) throw new Error('IG_USER_ID secret is not set');
+  const token = meta(), { ig } = await metaIds();
+  if (!ig) throw new Error('No Instagram account is linked to the Facebook Page');
   const video = isVideo(post.media);
   const params = { caption: post.caption || '', access_token: token };
   if (post.type === 'reel') {
@@ -84,8 +94,7 @@ async function fbVideo(page, token, edge, url, finish) {
 }
 
 async function facebook(post, url) {
-  const token = meta(), page = process.env.FB_PAGE_ID;
-  if (!page) throw new Error('FB_PAGE_ID secret is not set');
+  const token = meta(), { page } = await metaIds();
   const video = isVideo(post.media);
   if (post.type === 'story') {
     if (video) {
