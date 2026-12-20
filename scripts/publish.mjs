@@ -175,6 +175,16 @@ for (const post of due) {
     Object.assign(r, { status: 'failed', retry: post.retry || 0, updated: new Date().toISOString(), note: `Media file ${post.media} is missing` });
     results[post.id] = r; await saveResults(results); continue;
   }
+  // A post with "until" (e.g. a festival greeting) is dropped if it could not go out in time.
+  if (post.until && NOW > Date.parse(post.until) && !Object.keys(r.networks).length) {
+    Object.assign(r, { status: 'expired', updated: new Date().toISOString(), note: 'Not posted: its time window passed' });
+    results[post.id] = r; await saveResults(results); continue;
+  }
+  // Wait (instead of failing) until the Facebook key has been added.
+  if (!DRY && !process.env.META_PAGE_TOKEN && (post.networks || []).some((n) => n === 'instagram' || n === 'facebook')) {
+    Object.assign(r, { status: 'waiting', updated: new Date().toISOString(), note: 'Waiting for the Facebook key (META_PAGE_TOKEN) to be added' });
+    results[post.id] = r; await saveResults(results); continue;
+  }
   if (!DRY && !(await reachable(url))) {
     Object.assign(r, { status: 'waiting', updated: new Date().toISOString(), note: 'File not online yet; trying again next run' });
     results[post.id] = r; await saveResults(results); continue;
